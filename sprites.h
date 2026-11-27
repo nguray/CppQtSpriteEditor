@@ -8,6 +8,7 @@
 #include <QPainter>
 #include <QRect>
 #include <QPoint>
+#include <QSharedPointer>
 #include "spriteimage.h"
 #include <array>
 
@@ -26,18 +27,18 @@ public:
 
     void newSprite(int w, int h);
 
-    void newCurrentSprite();
     void loadCurrentSprite(QString fileName);
 
 
 public slots:
     void on_imageChanged();
+    void onNewSprite();
     void onLoadCurrentSprite();
     void onSaveCurrentSprite();
     void onSaveAsCurrentSprite();
 
 private slots:
-    void newImageTriggered();
+    void onNewSpritePopup();
 
 signals:
     void spriteChanged(QSharedPointer<SpriteImage> spr);

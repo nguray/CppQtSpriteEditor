@@ -24,7 +24,6 @@ public:
 public slots:
 
 private slots:
-    void on_actionNewTrigger();
     void on_actionCopyTrigger();
     void on_actionCutTrigger();
     void on_actionPasteTrigger();

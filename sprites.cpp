@@ -40,7 +40,7 @@ void Sprites::mousePressEvent(QMouseEvent *event)
                     iSelectCellPopupMenu = iNewSelectCell;
 
                     // Connect actions to functions
-                    connect(newAct, &QAction::triggered, this, &Sprites::newImageTriggered);
+                    connect(newAct, &QAction::triggered, this, &Sprites::onNewSpritePopup);
                     connect(loadAct, &QAction::triggered, this, &Sprites::onLoadCurrentSprite);
 
 
@@ -72,14 +72,15 @@ void Sprites::newSprite(int w, int h)
     update();
 }
 
-void Sprites::newImageTriggered()
+void Sprites::onNewSpritePopup()
 {
+
     NewSpriteDlg dlg(this);
 
     if (dlg.exec() == QDialog::Accepted) {
         // User clicked OK - extract data here if needed
-        iSelectCell = iSelectCellPopupMenu;
         qDebug() << "New Sprite OK";
+        iSelectCell = iSelectCellPopupMenu;
         newSprite(dlg.getSpriteWidth(), dlg.getSpriteHeight());
     } else {
         // User clicked Cancel or closed the window
@@ -88,7 +89,7 @@ void Sprites::newImageTriggered()
 
 }
 
-void Sprites::newCurrentSprite()
+void Sprites::onNewSprite()
 {
     NewSpriteDlg dlg(this);
 

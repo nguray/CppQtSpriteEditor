@@ -251,14 +251,15 @@ void EditArea::keyReleaseEvent(QKeyEvent *event)
 
 void EditArea::resizeEvent(QResizeEvent *event)
 {
-    initZoomPan(event->size(), EditMode::image->size());
+    initZoomPan(event->size());
 
     QWidget::resizeEvent(event);
 }
 
-void EditArea::initZoomPan(QSize canvasSize, QSize imageSize)
+void EditArea::initZoomPan(QSize canvasSize)
 {
 
+    QSize imageSize = EditMode::image->size();
     int minDim = canvasSize.height();
     if (minDim>canvasSize.width()){
         minDim = canvasSize.width();
@@ -436,7 +437,7 @@ void EditArea::setNewSpriteImage(QSharedPointer<SpriteImage> newImage)
     EditMode::setImage(newImage);
     EditMode::backupImage();
     if (newImage->canvasSize!=size()){
-        initZoomPan(size(), newImage->size());
+        initZoomPan(size());
         newImage->cellSize   = EditMode::cellSize;
         newImage->zoomFactor = EditMode::zoomFactor;
         newImage->canvasTranslation     = EditMode::canvasTranslation;

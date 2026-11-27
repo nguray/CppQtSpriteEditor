@@ -149,6 +149,9 @@ void Palette::mouseDoubleClickEvent(QMouseEvent *event)
 void Palette::mouseMoveEvent(QMouseEvent *event)
 {
     if ((event->buttons() & Qt::LeftButton)){
+        // Disable single clich handler
+        clickTimer->stop();
+
         QPoint p = event->position().toPoint();
         if (fHitColor){
             QPoint v = p - startPt;

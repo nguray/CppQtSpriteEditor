@@ -74,7 +74,7 @@ private:
     void drawGrid(QPainter *painter);
     void drawPixels(QPainter *painter);
     void updateSaveMenuItem();
-    void initZoomPan(QSize canvasSize, QSize imageSize);
+    void initZoomPan(QSize canvasSize);
 
     QTimer  *m_timer;
     QPixmap pipettePixmap;

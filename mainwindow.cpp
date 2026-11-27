@@ -68,7 +68,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // File Menu actions
     connect(ui->actionNew, SIGNAL(triggered()),
-            this,SLOT(on_actionNewTrigger()));
+            sprites,SLOT(onNewSprite()));
     connect(ui->actionOpen, SIGNAL(triggered()),
             sprites,SLOT(onLoadCurrentSprite()));
     connect(ui->actionSave, SIGNAL(triggered()),
@@ -131,11 +131,6 @@ void MainWindow::update_toolbar(QAction *selAction)
     selAction->setChecked(true);
 }
 
-void MainWindow::on_actionNewTrigger()
-{
-    sprites->newCurrentSprite();
-
-}
 
 void MainWindow::on_actionCopyTrigger()
 {
